@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090a10"><link rel="icon" href="data:,"><title>The Final Destination — FDG</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090a10"><link id="siteFavicon" rel="icon" href="data:,"><title>The Final Destination — FDG</title>
 <style>
 :root{--bg:#090a10;--panel:#11131d;--line:#ffffff20;--text:#f4f4f8;--muted:#a2a4b4;--violet:#a88bff;--pink:#ff5da8;--cyan:#6be7ff;--green:#99f2c4}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--text);background:radial-gradient(circle at 85% 10%,#33215455,transparent 28%),var(--bg);font-family:'Space Grotesk',sans-serif}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}.topbar{position:sticky;top:0;z-index:10;background:#090a10dd;backdrop-filter:blur(15px);border-bottom:1px solid var(--line)}nav{height:68px;display:flex;align-items:center;justify-content:space-between}.logo{text-decoration:none;color:white;font-weight:700}.logo span{color:var(--violet);margin-right:8px}.links{display:flex;gap:22px}.links a{color:#bbbccc;text-decoration:none;font-size:12px}.hero{min-height:330px;display:grid;grid-template-columns:1fr .8fr;gap:40px;align-items:center;padding:55px 0}.tag,.eyebrow{font:10px 'DM Mono';letter-spacing:.11em;color:#cbbcff;text-transform:uppercase}.tag{display:inline-block;border:1px solid #a88bff55;border-radius:20px;padding:8px 10px}.hero h1{font-size:clamp(48px,8vw,82px);line-height:.93;letter-spacing:-.08em;margin:20px 0}.hero h1 i{color:var(--violet);font-style:normal}.hero p{color:var(--muted);max-width:500px}.planet{height:250px;border:1px solid var(--line);border-radius:16px;position:relative;overflow:hidden;background:radial-gradient(circle,#352b55,#11121d 68%)}.planet:before,.planet:after{content:'';position:absolute;border:1px solid #a88bff55;border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%)}.planet:before{width:170px;height:170px}.planet:after{width:230px;height:230px}.core{position:absolute;width:115px;height:115px;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#b189ff 25%,#3b286f 70%);box-shadow:0 0 55px #9574ff88}.section{padding:55px 0}.section h2{font-size:38px;letter-spacing:-.05em;margin:8px 0}.game-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.game-card{position:relative;min-height:220px;padding:22px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:linear-gradient(135deg,#171725,#10111a);display:flex;flex-direction:column;justify-content:end}.game-card:before{content:'';position:absolute;width:170px;height:170px;border-radius:50%;right:-45px;top:-65px;border:1px solid #a88bff55;box-shadow:0 0 35px #a88bff22}.game-card.gravity:before{background:radial-gradient(circle,#6be7ff44 0 8%,transparent 9%),radial-gradient(circle,#a88bff22,transparent 55%)}.game-card.pixel:before{border-radius:5px;transform:rotate(12deg);background:linear-gradient(135deg,#ff5da822,#99f2c422)}.game-card.signal:before{width:120px;height:120px;border-radius:20px;box-shadow:0 0 0 18px #a88bff15,0 0 0 36px #ff5da815}.game-card.neon:before{background:radial-gradient(circle,#6be7ff33,transparent 60%)}.game-card h3{font-size:24px;margin:8px 0}.game-card p{color:var(--muted);font-size:12px;margin:0 0 15px}.button{border:0;border-radius:6px;background:var(--violet);color:#120e1d;font-weight:700;padding:11px 14px;text-decoration:none;cursor:pointer;align-self:flex-start}.download-button{display:inline-block;margin-top:12px}.download-note{display:block;margin-top:8px;color:var(--muted);font-size:11px}.footer{border-top:1px solid var(--line);padding:22px 0 35px;color:#9092a0;font:9px 'DM Mono';display:flex;justify-content:space-between}.footer a{color:#bbbccd;text-decoration:none}.credits{padding:25px;border:1px solid #a88bff44;border-radius:10px}.credits strong{display:block;font-size:24px;margin-top:8px;color:#d8cffb}.modal{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;padding:14px;background:#03040beF}.modal.open{display:flex}.box{width:min(760px,100%);border:1px solid #ffffff25;border-radius:12px;background:#11131d;overflow:hidden}.head{height:52px;padding:0 15px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}.head strong{font-size:13px}.close{border:0;background:none;color:white;font-size:24px;cursor:pointer}.game-area{padding:14px}.hud{height:24px;display:flex;justify-content:space-between;font:10px 'DM Mono';color:#cdd0dc}.hud b{color:var(--cyan)}canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#080b17;border:1px solid var(--line);border-radius:7px;touch-action:none}.overlay{position:absolute;inset:14px 14px 54px;border-radius:7px;background:#080b17dc;display:grid;place-items:center;text-align:center}.canvas-wrap{position:relative}.overlay h3{margin:0 0 5px}.overlay p{font-size:12px;color:var(--muted)}.controls{min-height:40px;padding-top:9px;display:flex;justify-content:space-between;gap:8px;align-items:center;color:#afb1bf;font-size:10px}.controls kbd{border:1px solid #ffffff35;border-radius:4px;padding:3px 6px;font:10px 'DM Mono'}.boost{border:1px solid #ffb34e88;background:#ffb34e22;color:#ffd18d;border-radius:5px;padding:8px 10px;font:700 9px 'DM Mono'}.signal-pad{display:none;position:absolute;inset:14px 14px 54px;grid-template-columns:1fr 1fr;gap:8px;padding:15px;background:#080b17;border:1px solid var(--line);border-radius:7px}.signal-pad button{border:0;border-radius:10px;opacity:.5}.signal-pad button:nth-child(1){background:#69d8ff}.signal-pad button:nth-child(2){background:#ff6cad}.signal-pad button:nth-child(3){background:#99f2c4}.signal-pad button:nth-child(4){background:#b89bff}.signal-pad button.flash{opacity:1;filter:brightness(1.45);box-shadow:0 0 25px currentColor}@media(max-width:700px){.hero{grid-template-columns:1fr}.planet{display:none}.game-grid{grid-template-columns:1fr}.links a:nth-child(2){display:none}.footer{flex-direction:column}}
 .game-card.cipher:before{width:150px;height:150px;border-radius:14px;transform:rotate(45deg);background:linear-gradient(135deg,#ff5da827,#99f2c414)}
@@ -28,6 +28,17 @@
 .setting-range input{width:125px;accent-color:var(--violet)}
 .setting-range output{min-width:35px;color:var(--muted);font:11px 'DM Mono';text-align:right}
 .setting-row select{max-width:145px;border:1px solid var(--line);border-radius:6px;background:#090a10;color:var(--text);padding:8px}
+.cloak-icons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0}
+.cloak-icon{min-height:72px;border:1px solid var(--line);border-radius:8px;background:#090a10;color:var(--text);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:8px 4px;cursor:pointer;font-size:10px}
+.cloak-icon img{width:26px;height:26px;object-fit:contain}
+.cloak-icon.selected{border-color:var(--accent-soft);background:rgba(255,255,255,.06);box-shadow:0 0 16px rgba(168,139,255,.12)}
+.setting-row input[type=text]{width:min(220px,48%);border:1px solid var(--line);border-radius:6px;background:#090a10;color:var(--text);padding:8px}
+.setting-row input[type=file]{max-width:220px;font-size:10px;color:var(--muted)}
+.cloak-actions{display:flex;gap:8px;margin-top:10px}
+.cloak-actions button{border:1px solid var(--line);border-radius:6px;background:#171925;color:var(--text);padding:8px 10px;font:inherit;font-size:10px;cursor:pointer}
+.cloak-actions #saveCloak{border-color:rgba(255,255,255,.24)}
+.cloak-status{display:block;min-height:14px;margin-top:7px;color:var(--accent-soft)}
+@media(max-width:500px){.cloak-icons{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .settings-actions{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
 .settings-actions button{border:1px solid var(--line);border-radius:6px;background:#171925;color:var(--text);padding:9px 11px;font:inherit;font-size:11px;cursor:pointer}
 .settings-actions .test-sound{border-color:#6be7ff44;color:var(--cyan)}
@@ -419,7 +430,7 @@ body[data-theme="uscg"] .hero h1 i,body[data-theme="army"] .hero h1 i,body[data-
 <section class="wrap section" id="credits"><div class="eyebrow">THE PERSON BEHIND THE PORTAL</div><h2>Credits</h2><div class="credits"><span class="eyebrow">CREATOR</span><strong>_DEATH_</strong></div></section></main>
 <footer class="wrap footer"><span>© <span id="year"></span> THE FINAL DESTINATION</span><a href="#top">BACK TO TOP ↑</a></footer>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="title" aria-describedby="overlayText"><div class="box"><div class="head"><strong id="title">GAME</strong><button class="close" id="close" aria-label="Close">×</button></div><div class="game-area"><div class="hud"><span>SCORE <b id="score">0000</b></span><span>BEST <b id="best">0000</b></span><span id="status">READY</span></div><div class="canvas-wrap"><canvas id="canvas" width="800" height="450" role="img" aria-label="Active browser game canvas">Your browser does not support the canvas element.</canvas><div class="overlay" id="overlay"><div><h3 id="overlayTitle">Ready?</h3><p id="overlayText"></p><button class="button" id="start">START</button></div></div><div class="signal-pad" id="signalPad"><button data-tone="0" aria-label="Blue"></button><button data-tone="1" aria-label="Pink"></button><button data-tone="2" aria-label="Green"></button><button data-tone="3" aria-label="Purple"></button></div><div class="cipher-grid" id="cipherGrid"></div></div><div class="controls" id="controls"></div></div></div></div>
-<dialog class="settings-dialog" id="settingsDialog" aria-labelledby="settingsTitle"><div class="head"><strong id="settingsTitle">ARCADE SETTINGS</strong><button class="close" id="closeSettings" type="button" aria-label="Close settings">×</button></div><div class="settings-body"><h2>Make it yours.</h2><p>Preferences are saved on this device.</p><section class="settings-group" aria-labelledby="soundGroup"><h3 id="soundGroup">Audio</h3><div class="setting-row"><div><label for="soundSetting">Sound effects</label><small>Game tones and feedback sounds</small></div><input id="soundSetting" type="checkbox"></div><div class="setting-row"><div><label for="volumeSetting">Master volume</label><small>Adjust game sound level</small></div><div class="setting-range"><input id="volumeSetting" type="range" min="0" max="100" step="5" aria-label="Master volume"><output id="volumeValue" for="volumeSetting">80%</output></div></div></section><section class="settings-group" aria-labelledby="appearanceGroup"><h3 id="appearanceGroup">Appearance</h3><div class="setting-row"><div><label for="themeSetting">Theme</label><small>Choose the arcade color palette</small></div><select id="themeSetting"><option value="violet">Violet</option><option value="cyan">Cyan</option><option value="green">Mint</option><option value="amber">Amber</option><option value="usaf">USAF</option><option value="usa">USA</option><option value="usmc">USMC</option><option value="uscg">USCG</option><option value="army">ARMY</option><option value="german">GERMAN</option></select></div></section><section class="settings-group" aria-labelledby="accessibilityGroup"><h3 id="accessibilityGroup">Accessibility</h3><div class="setting-row"><div><label for="motionSetting">Reduce motion</label><small>Minimize interface animation and scrolling</small></div><input id="motionSetting" type="checkbox"></div></section><div class="settings-actions"><button id="resetSettings" type="button">RESET PREFERENCES</button><button class="test-sound" id="testSound" type="button">TEST SOUND</button></div></div></dialog>
+<dialog class="settings-dialog" id="settingsDialog" aria-labelledby="settingsTitle"><div class="head"><strong id="settingsTitle">ARCADE SETTINGS</strong><button class="close" id="closeSettings" type="button" aria-label="Close settings">×</button></div><div class="settings-body"><h2>Make it yours.</h2><p>Preferences are saved on this device.</p><section class="settings-group" aria-labelledby="cloakGroup"><h3 id="cloakGroup">Tab cloak</h3><div class="setting-row"><div><label for="cloakTitle">Tab title</label><small>Change the name shown in the browser tab</small></div><input id="cloakTitle" type="text" maxlength="80" placeholder="The Final Destination"></div><div class="cloak-icons" aria-label="Preset tab icons"><button type="button" class="cloak-icon" data-cloak-name="YouTube" data-cloak-icon="assets/youtube-favicon.svg" title="Use YouTube icon"><img src="assets/youtube-favicon.svg" alt=""><span>YouTube</span></button><button type="button" class="cloak-icon" data-cloak-name="Google" data-cloak-icon="https://www.google.com/favicon.ico" title="Use Google icon"><img src="https://www.google.com/favicon.ico" alt=""><span>Google</span></button><button type="button" class="cloak-icon" data-cloak-name="Google Drive" data-cloak-icon="https://ssl.gstatic.com/images/branding/product/1x/drive_2020q4_48dp.png" title="Use Google Drive icon"><img src="https://ssl.gstatic.com/images/branding/product/1x/drive_2020q4_48dp.png" alt=""><span>Drive</span></button><button type="button" class="cloak-icon" data-cloak-name="Google Classroom" data-cloak-icon="assets/google-classroom.png" title="Use Google Classroom icon"><img src="assets/google-classroom.png" alt=""><span>Classroom</span></button></div><div class="setting-row"><div><label for="cloakIcon">Custom tab icon</label><small>PNG, JPG, WebP, SVG, or ICO</small></div><input id="cloakIcon" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml,image/x-icon"></div><div class="cloak-actions"><button id="saveCloak" type="button">SAVE TAB CLOAK</button><button id="resetCloak" type="button">RESET CLOAK</button></div><small id="cloakStatus" class="cloak-status" role="status"></small></section><section class="settings-group" aria-labelledby="soundGroup"><h3 id="soundGroup">Audio</h3><div class="setting-row"><div><label for="soundSetting">Sound effects</label><small>Game tones and feedback sounds</small></div><input id="soundSetting" type="checkbox"></div><div class="setting-row"><div><label for="volumeSetting">Master volume</label><small>Adjust game sound level</small></div><div class="setting-range"><input id="volumeSetting" type="range" min="0" max="100" step="5" aria-label="Master volume"><output id="volumeValue" for="volumeSetting">80%</output></div></div></section><section class="settings-group" aria-labelledby="appearanceGroup"><h3 id="appearanceGroup">Appearance</h3><div class="setting-row"><div><label for="themeSetting">Theme</label><small>Choose the arcade color palette</small></div><select id="themeSetting"><option value="violet">Violet</option><option value="cyan">Cyan</option><option value="green">Mint</option><option value="amber">Amber</option><option value="usaf">USAF</option><option value="usa">USA</option><option value="usmc">USMC</option><option value="uscg">USCG</option><option value="army">ARMY</option><option value="german">GERMAN</option></select></div></section><section class="settings-group" aria-labelledby="accessibilityGroup"><h3 id="accessibilityGroup">Accessibility</h3><div class="setting-row"><div><label for="motionSetting">Reduce motion</label><small>Minimize interface animation and scrolling</small></div><input id="motionSetting" type="checkbox"></div></section><div class="settings-actions"><button id="resetSettings" type="button">RESET PREFERENCES</button><button class="test-sound" id="testSound" type="button">TEST SOUND</button></div></div></dialog>
 <script>
 (()=>{'use strict';const $=id=>document.getElementById(id),canvas=$('canvas'),ctx=canvas.getContext('2d'),modal=$('modal'),overlay=$('overlay'),pad=$('signalPad');$('year').textContent=new Date().getFullYear();let game='',running=false,raf=0,last=0,time=0,score=0,best=0,keys={},objects=[],player={x:400,y:390,lane:1},pointer=false,boost=false,spawn=0,signal=[],input=[],showing=false;
 const names={neon:'NEON DRIFT',gravity:'GRAVITY GARDEN',pixel:'PIXEL RUNNER',signal:'SIGNAL LOST',cipher:'HEX CIPHER',orbit:'ORBIT STRIKE'};
@@ -442,6 +453,24 @@ function storageRemove(key){try{localStorage.removeItem(key)}catch(error){/* Ign
 let soundEnabled=storageGet('fd-setting-sound','on')!=='off';
 let soundVolume=(()=>{const stored=storageGet('fd-setting-volume','80'),value=Number(stored);return Number.isFinite(value)?Math.max(0,Math.min(100,value)):80})();
 const settingsDialog=$('settingsDialog'),soundSetting=$('soundSetting'),volumeSetting=$('volumeSetting'),volumeValue=$('volumeValue'),motionSetting=$('motionSetting'),themeSetting=$('themeSetting');
+const cloakTitle=$('cloakTitle'),cloakIcon=$('cloakIcon'),cloakStatus=$('cloakStatus');
+function ensureFaviconLink(){
+  let link=document.getElementById('siteFavicon')||document.querySelector('link[rel~="icon"]');
+  if(!link){link=document.createElement('link');link.id='siteFavicon';link.rel='icon';document.head.appendChild(link)}
+  return link;
+}
+function applyCloak(){
+  const title=storageGet('fd-cloak-title');
+  const icon=storageGet('fd-cloak-icon');
+  document.title=title||'The Final Destination — FDG';
+  cloakTitle.value=title||'';
+  const link=ensureFaviconLink();
+  if(icon)link.href=icon;
+  else{link.href='data:,';link.removeAttribute('type')}
+  document.querySelectorAll('[data-cloak-icon]').forEach(button=>{
+    button.classList.toggle('selected',button.dataset.cloakIcon===icon);
+  });
+}
 function applySettings(){
   soundSetting.checked=soundEnabled;
   volumeSetting.value=String(soundVolume);
@@ -454,6 +483,7 @@ function applySettings(){
   const theme=storageGet('fd-setting-theme');
   themeSetting.value=['cyan','green','amber','usaf','usa','usmc','uscg','army','german'].includes(theme)?theme:'violet';
   document.body.dataset.theme=themeSetting.value;
+  applyCloak();
 }
 applySettings();
 function saveSetting(key,value){storageSet(key,value);applySettings()}
@@ -464,7 +494,35 @@ soundSetting.onchange=()=>{soundEnabled=soundSetting.checked;saveSetting('fd-set
 volumeSetting.oninput=()=>{soundVolume=Number(volumeSetting.value);volumeValue.value=`${soundVolume}%`;volumeValue.textContent=`${soundVolume}%`;storageSet('fd-setting-volume',String(soundVolume))};
 motionSetting.onchange=()=>saveSetting('fd-setting-motion',motionSetting.checked?'on':'off');
 themeSetting.onchange=()=>saveSetting('fd-setting-theme',themeSetting.value);
-$('resetSettings').onclick=()=>{['fd-setting-sound','fd-setting-volume','fd-setting-motion','fd-setting-theme'].forEach(storageRemove);soundEnabled=true;soundVolume=80;applySettings()};
+$('saveCloak').onclick=()=>{
+  const title=cloakTitle.value.trim();
+  if(title)storageSet('fd-cloak-title',title);
+  else storageRemove('fd-cloak-title');
+  const file=cloakIcon.files&&cloakIcon.files[0];
+  if(file){
+    const reader=new FileReader();
+    reader.onload=()=>{storageSet('fd-cloak-icon',reader.result);applyCloak();cloakStatus.textContent='Tab cloak saved.'};
+    reader.readAsDataURL(file);
+  }else{
+    applyCloak();
+    cloakStatus.textContent='Tab cloak saved.';
+  }
+};
+document.querySelectorAll('[data-cloak-icon]').forEach(button=>{
+  button.onclick=()=>{
+    storageSet('fd-cloak-icon',button.dataset.cloakIcon);
+    applyCloak();
+    cloakStatus.textContent=`${button.dataset.cloakName} icon selected.`;
+  };
+});
+$('resetCloak').onclick=()=>{
+  storageRemove('fd-cloak-title');
+  storageRemove('fd-cloak-icon');
+  cloakIcon.value='';
+  applyCloak();
+  cloakStatus.textContent='Tab cloak reset.';
+};
+$('resetSettings').onclick=()=>{['fd-setting-sound','fd-setting-volume','fd-setting-motion','fd-setting-theme','fd-cloak-title','fd-cloak-icon'].forEach(storageRemove);soundEnabled=true;soundVolume=80;cloakIcon.value='';applySettings();if(cloakStatus)cloakStatus.textContent='Tab cloak reset.'};
 $('testSound').onclick=()=>tone(2);
 let modalReturnFocus=null;
 document.querySelectorAll('[data-game]').forEach(b=>b.onclick=()=>openGame(b.dataset.game));$('close').onclick=close;modal.onclick=e=>{if(e.target===modal)close()};document.addEventListener('keydown',e=>{if(settingsDialog.open)return;keys[e.key.toLowerCase()]=true;if(e.key==='Escape')close();if(['ArrowLeft','ArrowRight','ArrowUp',' ','a','d','A','D'].includes(e.key)&&modal.classList.contains('open'))e.preventDefault()});document.addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
