@@ -60,19 +60,32 @@
 
   const grid = document.getElementById('brainworksGrid');
   const search = document.getElementById('brainworksSearch');
-  const player = document.getElementById('brainworksPlayer');
-  const frame = document.getElementById('brainworksGameFrame');
-  const playerTitle = document.getElementById('brainworksPlayerTitle');
-  const externalLink = document.getElementById('brainworksOpenExternal');
-  const closePlayer = document.getElementById('closeBrainworksPlayer');
-  if (!grid || !search || !player || !frame || !playerTitle || !externalLink || !closePlayer) return;
+  if (!grid || !search) return;
+
+  function openBlobTab(title, gameUrl) {
+    const url = new URL(gameUrl, location.href);
+    if (url.origin !== 'https://brainworxedu.github.io' || !url.pathname.startsWith('/play/')) return;
+    const escapeHtml = value => value.replace(/[&<>"']/g, char => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;'
+    })[char]);
+    const safeTitle = escapeHtml(title);
+    const safeUrl = escapeHtml(url.href);
+    const page = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>${safeTitle}</title><style>*{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;background:#090a10;color:#f4f4f8;font:14px system-ui,sans-serif}body{display:grid;grid-template-rows:46px 1fr}.bar{display:flex;align-items:center;justify-content:space-between;padding:0 14px;border-bottom:1px solid #ffffff24}.bar strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bar a{color:#a88bff;text-decoration:none;font-size:12px}iframe{display:block;width:100%;height:100%;border:0;background:#080a11}</style></head><body><header class="bar"><strong>${safeTitle}</strong><a href="${safeUrl}" target="_blank" rel="noopener noreferrer">OPEN ON BRAINWORKS ↗</a></header><iframe src="${safeUrl}" title="${safeTitle}" allow="autoplay; fullscreen; gamepad; pointer-lock" allowfullscreen referrerpolicy="no-referrer"></iframe></body></html>`;
+    const blobUrl = URL.createObjectURL(new Blob([page], { type: 'text/html' }));
+    window.open(blobUrl, '_blank', 'noopener,noreferrer');
+    window.setTimeout(() => URL.revokeObjectURL(blobUrl), 60_000);
+  }
 
   function render(query = '') {
     const normalized = query.trim().toLowerCase();
     const matches = games.filter(([name]) => name.toLowerCase().includes(normalized));
     grid.innerHTML = matches.length
       ? matches.map(([name, file]) =>
-          `<article class="brainworks-card"><h3>${name}</h3><button type="button" data-game-title="${name}" data-game-url="${base}${encodeURIComponent(file)}">PLAY HERE</button><a href="${base}${encodeURIComponent(file)}" target="_blank" rel="noopener noreferrer">OPEN ON BRAINWORKS ↗</a></article>`
+          `<article class="brainworks-card"><h3>${name}</h3><button type="button" data-game-title="${name}" data-game-url="${base}${encodeURIComponent(file)}">OPEN IN BLOB TAB ↗</button><a href="${base}${encodeURIComponent(file)}" target="_blank" rel="noopener noreferrer">OPEN ON BRAINWORKS ↗</a></article>`
         ).join('')
       : '<div class="brainworks-empty">No imported games found.</div>';
   }
@@ -81,17 +94,7 @@
   grid.addEventListener('click', event => {
     const button = event.target.closest('button[data-game-url]');
     if (!button) return;
-    playerTitle.textContent = button.dataset.gameTitle;
-    externalLink.href = button.dataset.gameUrl;
-    frame.src = button.dataset.gameUrl;
-    player.showModal();
-  });
-  closePlayer.addEventListener('click', () => player.close());
-  player.addEventListener('close', () => {
-    frame.src = 'about:blank';
-  });
-  player.addEventListener('click', event => {
-    if (event.target === player) player.close();
+    openBlobTab(button.dataset.gameTitle, button.dataset.gameUrl);
   });
   render();
 })();
