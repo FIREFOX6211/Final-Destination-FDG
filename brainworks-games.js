@@ -60,18 +60,38 @@
 
   const grid = document.getElementById('brainworksGrid');
   const search = document.getElementById('brainworksSearch');
-  if (!grid || !search) return;
+  const player = document.getElementById('brainworksPlayer');
+  const frame = document.getElementById('brainworksGameFrame');
+  const playerTitle = document.getElementById('brainworksPlayerTitle');
+  const externalLink = document.getElementById('brainworksOpenExternal');
+  const closePlayer = document.getElementById('closeBrainworksPlayer');
+  if (!grid || !search || !player || !frame || !playerTitle || !externalLink || !closePlayer) return;
 
   function render(query = '') {
     const normalized = query.trim().toLowerCase();
     const matches = games.filter(([name]) => name.toLowerCase().includes(normalized));
     grid.innerHTML = matches.length
       ? matches.map(([name, file]) =>
-          `<a class="brainworks-card" href="${base}${encodeURIComponent(file)}" target="_blank" rel="noopener noreferrer"><h3>${name}</h3><span>PLAY EXTERNAL GAME ↗</span></a>`
+          `<article class="brainworks-card"><h3>${name}</h3><button type="button" data-game-title="${name}" data-game-url="${base}${encodeURIComponent(file)}">PLAY HERE</button><a href="${base}${encodeURIComponent(file)}" target="_blank" rel="noopener noreferrer">OPEN ON BRAINWORKS ↗</a></article>`
         ).join('')
       : '<div class="brainworks-empty">No imported games found.</div>';
   }
 
   search.addEventListener('input', () => render(search.value));
+  grid.addEventListener('click', event => {
+    const button = event.target.closest('button[data-game-url]');
+    if (!button) return;
+    playerTitle.textContent = button.dataset.gameTitle;
+    externalLink.href = button.dataset.gameUrl;
+    frame.src = button.dataset.gameUrl;
+    player.showModal();
+  });
+  closePlayer.addEventListener('click', () => player.close());
+  player.addEventListener('close', () => {
+    frame.src = 'about:blank';
+  });
+  player.addEventListener('click', event => {
+    if (event.target === player) player.close();
+  });
   render();
 })();
