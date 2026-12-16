@@ -412,10 +412,20 @@ body[data-theme="uscg"] .hero h1 i,body[data-theme="army"] .hero h1 i,body[data-
   .hero .core,.hero .planet::before,.hero .planet::after{animation:none}
   .game-card,.button,.browser-tab{transition:none}
 }
+.brainworks-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:18px 0}
+.brainworks-search{width:min(360px,100%);border:1px solid var(--line);border-radius:8px;background:#090a10;color:var(--text);padding:12px 14px;font:inherit}
+.brainworks-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.brainworks-card{min-height:170px;display:flex;flex-direction:column;justify-content:flex-end;padding:16px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--text);background:linear-gradient(135deg,#171725,#10111a)}
+.brainworks-card:hover{border-color:var(--accent-soft);transform:translateY(-2px)}
+.brainworks-card h3{margin:0 0 10px;font-size:18px}
+.brainworks-card span{color:var(--accent-soft);font:10px 'DM Mono';letter-spacing:.08em}
+.brainworks-empty{grid-column:1/-1;padding:24px;border:1px solid var(--line);border-radius:10px;color:var(--muted)}
+@media(max-width:900px){.brainworks-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:500px){.brainworks-toolbar{align-items:stretch}.brainworks-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<header class="topbar"><nav class="browser-nav wrap" aria-label="Main navigation"><div class="browser-window-dots" aria-hidden="true"><i></i><i></i><i></i></div><a class="logo browser-tab active" href="#top"><span>✦</span><strong>THE FINAL DESTINATION</strong></a><div class="links browser-tabs"><a class="browser-tab" href="#games">Games</a><a class="browser-tab" href="#stem-lab">STEM</a><a class="browser-tab" href="#credits">Credits</a><button class="settings-button browser-tab" id="openSettings" type="button" aria-haspopup="dialog">Settings</button></div><div class="browser-address" aria-hidden="true"><span class="address-lock">⌁</span><span class="address-text">final-destination</span><span class="address-dot">●</span></div></nav></header>
+<header class="topbar"><nav class="browser-nav wrap" aria-label="Main navigation"><div class="browser-window-dots" aria-hidden="true"><i></i><i></i><i></i></div><a class="logo browser-tab active" href="#top"><span>✦</span><strong>THE FINAL DESTINATION</strong></a><div class="links browser-tabs"><a class="browser-tab" href="#games">Games</a><a class="browser-tab" href="#brainworks-catalog">BrainWorks</a><a class="browser-tab" href="#stem-lab">STEM</a><a class="browser-tab" href="#credits">Credits</a><button class="settings-button browser-tab" id="openSettings" type="button" aria-haspopup="dialog">Settings</button></div><div class="browser-address" aria-hidden="true"><span class="address-lock">⌁</span><span class="address-text">final-destination</span><span class="address-dot">●</span></div></nav></header>
 <main id="top"><section class="wrap hero"><div><div class="tag">● PLAY BEYOND ORDINARY</div><h1>Choose your<br><i>destination.</i></h1><p>Six original browser games, plus a link to an external game. No account—just quick challenges made for one more run.</p><a class="button download-button" href="./The%20Final%20Destination.html" download="The-Final-Destination.html">DOWNLOAD GAME SUPER-FILE ↓</a><small class="download-note">All six arcade games in one HTML file. External games and STEM resources need internet.</small></div><div class="planet" aria-hidden="true"><div class="core"></div></div></section>
 <a class="wrap eaglercraft-banner" href="https://eaglercraft-1-12-2-workspace-of-oldamn.vibehost.space/" target="_blank" rel="noopener noreferrer" aria-label="Open Eaglercraft in a new tab"><div><div class="eyebrow">EXTERNAL GAME</div><h2>Eaglercraft</h2><p>Jump into Minecraft-style survival and creativity on Vibehost.</p></div><span class="button">OPEN EAGLERCRAFT ↗</span></a>
 <section class="wrap section" id="games"><div class="eyebrow">THE ARCADE / 001—006</div><h2>Play now</h2><div class="game-grid">
@@ -426,6 +436,7 @@ body[data-theme="uscg"] .hero h1 i,body[data-theme="army"] .hero h1 i,body[data-
 <article class="game-card cipher"><div class="eyebrow">TACTICAL MEMORY</div><h3>Hex Cipher</h3><p>Decrypt a shifting 3x3 transmission as each pattern grows longer.</p><button class="button" data-game="cipher">PLAY HEX CIPHER</button></article>
 <article class="game-card orbit"><div class="eyebrow">SURVIVAL</div><h3>Orbit Strike</h3><p>Defend the core. Aim with the pointer and fire at incoming breach units.</p><button class="button" data-game="orbit">PLAY ORBIT STRIKE</button></article>
 </div></section>
+<section class="wrap section" id="brainworks-catalog"><div class="eyebrow">BRAINWORKS / IMPORTED CATALOG</div><h2>More games</h2><div class="brainworks-toolbar"><p>Games from <a href="https://brainworxedu.github.io" target="_blank" rel="noopener noreferrer">BrainWorks</a>.</p><input id="brainworksSearch" class="brainworks-search" type="search" placeholder="Search imported games..." autocomplete="off"></div><div id="brainworksGrid" class="brainworks-grid"></div></section>
 <section class="wrap section" id="stem-lab"><div class="eyebrow">STEM LAB / CURATED RESOURCES</div><h2>Explore &amp; experiment</h2><div class="resource-viewer"><div class="resource-toolbar"><label for="resourceSelect">Choose an interactive simulation</label><select id="resourceSelect"><option value="">Select a resource…</option><option value="circuits">Circuit Construction Kit</option><option value="atoms">Build an Atom</option><option value="gravity">Gravity Force Lab</option></select><a class="resource-link" id="resourceLink" href="https://phet.colorado.edu/en/simulations" target="_blank" rel="noopener noreferrer">OPEN RESOURCE ↗</a></div><iframe class="resource-frame" id="resourceFrame" title="STEM interactive resource viewer" src="about:blank" sandbox="allow-scripts allow-forms" referrerpolicy="no-referrer" loading="lazy"></iframe><p class="resource-note">This viewer is limited to the curated PhET simulations above. Some resources may block embedding; use “Open resource” to visit PhET directly. No arbitrary URL or proxy mode is available.</p></div></section>
 <section class="wrap section" id="credits"><div class="eyebrow">THE PERSON BEHIND THE PORTAL</div><h2>Credits</h2><div class="credits"><span class="eyebrow">CREATOR</span><strong>_DEATH_</strong></div></section></main>
 <footer class="wrap footer"><span>© <span id="year"></span> THE FINAL DESTINATION</span><a href="#top">BACK TO TOP ↑</a></footer>
@@ -584,5 +595,6 @@ let drag=false;canvas.onpointerdown=e=>{drag=true;try{canvas.setPointerCapture?.
 function fireOrbit(e){if(!running)return;let dx=player.x-400,dy=player.y-225,n=Math.max(1,Math.hypot(dx,dy));objects.push({kind:'bullet',x:400,y:225,vx:dx/n*620,vy:dy/n*620,r:5});tone(3)}
 })();
 </script>
+<script src="./brainworks-games.js"></script>
 </body>
 </html>
